@@ -46,168 +46,138 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
---
--- <img width="925" height="454" alt="image" src="https://github.com/user-attachments/assets/05000bd7-c11f-4b2d-948e-c5eca336ff32" />
 
+![image](https://github.com/user-attachments/assets/27a2402a-b3f1-4d37-aea8-9cdcab8104f4)
 
-``` sql-
-``UPDATE products
-SET reorder_lvl = 40
-WHERE category = 'Grocery';
-
+```sql
+UPDATE Products
+SET sell_price =sell_price*1.10
+WHERE category='Bakery'
 ```
 
 **Output:**
 
-<img width="977" height="390" alt="image" src="https://github.com/user-attachments/assets/bc6481f4-281a-4332-aa0f-577ba6871149" />
-
+![image](https://github.com/user-attachments/assets/6046fbd6-d8c4-42dd-a28d-c3a1e4845390)
 
 **Question 2**
----
---<img width="974" height="568" alt="image" src="https://github.com/user-attachments/assets/f570d21e-d154-4274-87fb-80ab9ed04d83" />
 
+![image](https://github.com/user-attachments/assets/7d87e11d-78b1-4519-92ce-d21ca723ff69)
 
 ```sql
--- <img width="974" height="568" alt="image" src="https://github.com/user-attachments/assets/df559c12-0abb-474c-b37e-eccf113b9f85" />
-
+UPDATE PRODUCTS
+SET reorder_lvl = reorder_lvl* 0.7
+WHERE product_name LIKE '%cream%' AND quantity>reorder_lvl
 ```
 
 **Output:**
 
-<img width="1022" height="415" alt="image" src="https://github.com/user-attachments/assets/27d6b3e8-4a4a-44eb-8df0-a56d9b78e209" />
-
+![image](https://github.com/user-attachments/assets/56e21be8-4272-472d-add1-99beee9214ec)
 
 **Question 3**
----
--- <img width="885" height="639" alt="image" src="https://github.com/user-attachments/assets/770fe4e3-3e90-407e-9fb8-ca8287f9c434" />
 
+![image](https://github.com/user-attachments/assets/0ff8a38d-c2ce-4163-9614-58f51623d340)
 
 ```sql
---UPDATE sales
-SET sell_price = sell_price + 3
-WHERE product_id IN (
-    SELECT product_id
-    FROM products
-    WHERE supplier_id = 4
-);
+UPDATE products
+SET availability=availability*2
+WHERE  product_id = 1
 ```
 
 **Output:**
 
-<img width="978" height="386" alt="image" src="https://github.com/user-attachments/assets/17f7a614-5a85-4478-82a5-3d239a860368" />
-
+![image](https://github.com/user-attachments/assets/a2a7e014-d957-4cce-98e9-2ec9f9dae3dc)
 
 **Question 4**
----
--- <img width="790" height="285" alt="image" src="https://github.com/user-attachments/assets/5a47df91-a499-4ab5-bcf7-37d77c424bb7" />
 
+![image](https://github.com/user-attachments/assets/9c9ebea3-7931-4357-bb78-3cf2e003bb33)
 
 ```sql
--- UPDATE products
-SET quantity = quantity * 1.10;
+UPDATE Employees
+SET salary=8000
+WHERE employee_id=105
 ```
 
 **Output:**
 
-<img width="984" height="564" alt="image" src="https://github.com/user-attachments/assets/cfc1532c-4b92-441d-be8c-dcd5345915c3" />
-
+![image](https://github.com/user-attachments/assets/3294f976-b436-43d9-a26d-edc7217a106b)
 
 **Question 5**
----
--- <img width="1034" height="446" alt="image" src="https://github.com/user-attachments/assets/ea0633af-c60d-4fc6-ac1e-d6de9e92c0ab" />
 
+![image](https://github.com/user-attachments/assets/1c9459c5-1ca9-4dc3-9c1a-27ca47a551f7)
 
 ```sql
---UPDATE products
-SET reorder_lvl = reorder_lvl * 1.30
-WHERE category = 'Food'
-AND quantity < reorder_lvl * 0.50;
+DELETE FROM customer
+WHERE GRADE != 3
 ```
 
 **Output:**
 
-<img width="990" height="400" alt="image" src="https://github.com/user-attachments/assets/ae4bdaeb-2b25-4737-ad62-56c6971461cc" />
-
+![image](https://github.com/user-attachments/assets/46e42085-4299-4065-9714-872a9a648f64)
 
 **Question 6**
----
---<img width="971" height="422" alt="image" src="https://github.com/user-attachments/assets/d6e69620-e970-40a9-847e-b70fe3f68625" />
 
+![image](https://github.com/user-attachments/assets/12deeb76-bd5c-47f4-85cf-bc0bc55d22da)
 
 ```sql
--- DELETE FROM customer
-WHERE GRADE % 2 = 1;
+DELETE FROM Doctors 
+WHERE last_name IS NULL
 ```
 
 **Output:**
 
-<img width="1004" height="414" alt="image" src="https://github.com/user-attachments/assets/60814859-6e37-4372-9dad-174edd1ae0cc" />
-
+![image](https://github.com/user-attachments/assets/208071c2-42ab-4e4e-8299-3eb766aa144e)
 
 **Question 7**
----
-<img width="982" height="456" alt="image" src="https://github.com/user-attachments/assets/5800bab5-cb18-451b-a372-6f111a08a9f1" />
 
+![image](https://github.com/user-attachments/assets/4af5cc53-bee9-4de5-8d0c-80c40a08d3ce)
 
 ```sql
---DELETE FROM customer
-WHERE GRADE = 2
-AND CUST_NAME LIKE 'M%'
-AND PAYMENT_AMT < 3000;
+DELETE FROM customer 
+WHERE CUST_COUNTRY NOT IN ('India', 'USA')
 ```
 
 **Output:**
 
-<img width="1007" height="399" alt="image" src="https://github.com/user-attachments/assets/7e6a27ba-729f-49fd-9823-541b4503a9ff" />
-
+![image](https://github.com/user-attachments/assets/8adb8591-6f30-41f3-afd8-e302a2591a27)
 
 **Question 8**
----
--- <img width="983" height="558" alt="image" src="https://github.com/user-attachments/assets/4951ea89-4347-439c-b715-b12dee22262e" />
 
+![image](https://github.com/user-attachments/assets/0d916e13-889b-4d70-9a24-4e7b1e9ebcba)
 
 ```sql
---DELETE FROM customer
-WHERE cust_city LIKE 'L%';
+SELECT * FROM EmployeePosition
+ORDER BY SALARY DESC LIMIT 3
 ```
 
 **Output:**
 
-<img width="1042" height="694" alt="image" src="https://github.com/user-attachments/assets/72f65003-f9b7-43d2-adea-9d620c3c64be" />
-
+![image](https://github.com/user-attachments/assets/0de0461d-1a42-4852-a93f-8de83ac1d407)
 
 **Question 9**
----
--- <img width="1035" height="432" alt="image" src="https://github.com/user-attachments/assets/492df600-d239-4402-b8d4-0c140d836f25" />
 
+![image](https://github.com/user-attachments/assets/e776eef3-049f-4210-9b58-3b10d713a5e2)
 
 ```sql
---DELETE FROM Doctors
-WHERE Specialization = 'Pediatrics'
-AND First_name = 'Michael';
+SELECT patient_id,first_name,admission_date,discharge_date FROM Patients
+WHERE admission_date =  discharge_date
 ```
 
 **Output:**
 
-<img width="1047" height="286" alt="image" src="https://github.com/user-attachments/assets/a66f1876-6a9e-4117-8aa5-95e73e5c7414" />
-
+![image](https://github.com/user-attachments/assets/ab0de0da-30d1-45c1-84c7-9bab11ea1d25)
 
 **Question 10**
----
--- <img width="1060" height="371" alt="image" src="https://github.com/user-attachments/assets/82f45f79-635f-4c6e-ad06-2a1513148bf1" />
-Paste Question 10 here
+
+![image](https://github.com/user-attachments/assets/45ac9bc3-d6ec-4394-ac29-1d5d5f431630)
 
 ```sql
--- DELETE FROM customer
-WHERE CUST_COUNTRY NOT IN ('UK', 'USA', 'Canada')
-AND GRADE >= 3;
+SELECT * FROM orders
+WHERE purch_amt BETWEEN 500 AND 4000 AND purch_amt NOT IN (948.50,1983.43)
 ```
+
 **Output:**
-<img width="1068" height="325" alt="image" src="https://github.com/user-attachments/assets/1b83cb7d-e229-41a0-8aa2-e6a9c912c323" />
 
-
-
-
+![image](https://github.com/user-attachments/assets/b1b5742d-a4e5-4a41-af39-6b53c4e1ffb9)
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
